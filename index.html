@@ -1,0 +1,1478 @@
+
+
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pink Diary ♡</title>
+
+<style>
+/* =================================
+   1. 見た目（CSS）
+================================= */
+
+:root {
+  --pink: #ee9cba;
+  --dark-pink: #d65d91;
+  --deep-pink: #a94370;
+  --light-pink: #fff0f6;
+  --pale-pink: #fff8fb;
+  --text: #59434e;
+  --gray: #927d87;
+  --border: #f3d4e1;
+  --white: #ffffff;
+  --red: #c94b60;
+  --green: #66947c;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 25px 14px 50px;
+  background: var(--pale-pink);
+  color: var(--text);
+  font-family:
+    "Hiragino Maru Gothic ProN",
+    "Yu Gothic UI",
+    "Yu Gothic",
+    "Meiryo",
+    sans-serif;
+  letter-spacing: 0.03em;
+  line-height: 1.7;
+}
+
+.container {
+  max-width: 480px;
+  margin: auto;
+}
+
+header {
+  text-align: center;
+  margin-bottom: 23px;
+}
+
+header h1 {
+  font-family:
+    "Hiragino Maru Gothic ProN",
+    "Yu Gothic",
+    sans-serif;
+  color: var(--dark-pink);
+  font-size: 32px;
+  letter-spacing: 0.08em;
+  margin: 8px 0 0;
+}
+
+.subtitle {
+  font-size: 12px;
+  color: var(--gray);
+}
+
+#today {
+  font-size: 12px;
+  color: var(--gray);
+  margin: 5px;
+}
+
+.decoration {
+  color: var(--pink);
+  letter-spacing: 8px;
+  font-size: 17px;
+}
+
+.card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 19px;
+  margin-bottom: 16px;
+  box-shadow: 0 5px 18px rgba(210, 120, 155, 0.09);
+}
+
+h2 {
+  color: var(--dark-pink);
+  font-size: 16px;
+  margin: 0 0 14px;
+  letter-spacing: 0.07em;
+}
+
+h3 {
+  font-size: 14px;
+  color: var(--dark-pink);
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  background: var(--light-pink);
+  color: #75485c;
+  padding: 10px 13px;
+  min-height: 44px;
+  transition: 0.2s;
+}
+
+button:hover {
+  background: #fbdce9;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.65;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 3px solid #b83e78;
+  outline-offset: 3px;
+}
+
+.primary-button {
+  background: var(--pink);
+  border-color: var(--pink);
+  color: white;
+  font-weight: bold;
+}
+
+.primary-button:hover {
+  background: var(--dark-pink);
+}
+
+input,
+select {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 11px;
+  background: white;
+  color: var(--text);
+  min-width: 0;
+}
+
+input::placeholder {
+  color: #b49ba7;
+}
+
+.points-area {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.points {
+  color: var(--dark-pink);
+  font-size: 29px;
+  font-weight: bold;
+}
+
+.streak {
+  background: #fff0e7;
+  color: #a65d3e;
+  padding: 10px;
+  border-radius: 12px;
+  font-size: 12px;
+  text-align: center;
+  margin-top: 12px;
+}
+
+.calendar {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 5px;
+  text-align: center;
+  margin-top: 12px;
+}
+
+.calendar-day {
+  background: #fff4f8;
+  border-radius: 8px;
+  padding: 7px 1px;
+  font-size: 11px;
+  color: #927585;
+}
+
+.calendar-day.done {
+  background: #f7c7da;
+  color: #873b5e;
+  font-weight: bold;
+}
+
+.calendar-day.today {
+  border: 2px solid var(--dark-pink);
+}
+
+.quote-card {
+  background: linear-gradient(135deg, #fff0f6, #ffe3ef);
+  text-align: center;
+  border: 1px solid #f6d2e1;
+}
+
+.quote-mark {
+  color: #e89ab9;
+  font-size: 35px;
+  line-height: 1;
+}
+
+.quote-text {
+  font-size: 17px;
+  font-weight: bold;
+  color: #8e4969;
+  line-height: 2;
+  margin: 10px 0;
+}
+
+.quote-author {
+  color: #9a7185;
+  font-size: 12px;
+}
+
+.fortune {
+  text-align: center;
+  background: linear-gradient(135deg, #fff0f6, #ffe3ef);
+  border-radius: 15px;
+  padding: 18px 10px;
+}
+
+.fortune-result {
+  font-size: 27px;
+  color: var(--dark-pink);
+  font-weight: bold;
+  margin: 10px;
+}
+
+.fortune-message {
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.stat {
+  background: var(--light-pink);
+  text-align: center;
+  border-radius: 13px;
+  padding: 12px 4px;
+}
+
+.stat strong {
+  display: block;
+  color: var(--dark-pink);
+  font-size: 23px;
+}
+
+.stat span {
+  font-size: 11px;
+  color: #846b77;
+}
+
+.progress-track {
+  background: #f9e3ed;
+  height: 12px;
+  border-radius: 20px;
+  overflow: hidden;
+  margin-top: 15px;
+}
+
+.progress-bar {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #f6b1cb, #df6e9e);
+  border-radius: 20px;
+  transition: width 0.3s;
+}
+
+.form-row {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.form-row input {
+  flex: 1;
+  width: 100%;
+}
+
+.form-options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.form-options input,
+.form-options select {
+  width: 100%;
+}
+
+#todo-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.todo-item {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 13px 2px;
+  border-bottom: 1px solid var(--border);
+}
+
+.todo-checkbox {
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+  accent-color: var(--dark-pink);
+  cursor: pointer;
+}
+
+.todo-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.todo-name {
+  overflow-wrap: anywhere;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.completed {
+  text-decoration: line-through;
+  color: #aa9ba2;
+}
+
+.todo-info {
+  font-size: 11px;
+  color: var(--gray);
+  margin-top: 4px;
+}
+
+.deadline {
+  display: inline-block;
+  margin-top: 5px;
+  padding: 3px 8px;
+  border-radius: 8px;
+  font-size: 11px;
+  font-weight: bold;
+  background: #fff0f6;
+  color: #b34c79;
+}
+
+.deadline.soon {
+  background: #ffe8eb;
+  color: #b83d59;
+}
+
+.deadline.overdue {
+  background: #fce0df;
+  color: #a82f35;
+}
+
+.deadline.done {
+  background: #edf5ef;
+  color: #547c62;
+}
+
+.priority-high {
+  color: #ce496c;
+}
+
+.priority-medium {
+  color: #b47b3e;
+}
+
+.priority-low {
+  color: #66947c;
+}
+
+.todo-actions {
+  display: flex;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.small-button {
+  padding: 6px 9px;
+  min-height: 36px;
+  font-size: 12px;
+}
+
+.delete-button {
+  color: #b94f6d;
+}
+
+.filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.filter-row button.active {
+  background: var(--dark-pink);
+  color: white;
+}
+
+.empty {
+  text-align: center;
+  color: var(--gray);
+  padding: 25px 5px;
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+.notice {
+  font-size: 12px;
+  color: var(--red);
+}
+
+.footer {
+  text-align: center;
+  font-size: 11px;
+  color: #b99ba8;
+  margin-top: 25px;
+}
+
+.section-label {
+  font-size: 11px;
+  color: var(--gray);
+  margin-bottom: 8px;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+@media (max-width: 380px) {
+  .todo-item {
+    gap: 6px;
+  }
+
+  .todo-actions button {
+    padding: 6px;
+  }
+
+  header h1 {
+    font-size: 27px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- =================================
+     2. 画面の部品（HTML）
+================================= -->
+
+<main class="container">
+
+<header>
+  <div class="decoration">♡ ✿ ♡</div>
+  <h1>Pink Diary</h1>
+  <p class="subtitle">わたしの毎日を、もっとかわいく。</p>
+  <p id="today"></p>
+</header>
+
+<!-- ポイント -->
+<section class="card">
+  <h2>🎀 MY POINT</h2>
+
+  <div class="points-area">
+    <div>
+      <div class="section-label">現在のポイント</div>
+      <div class="points"><span id="points">0</span> pt</div>
+    </div>
+
+    <div style="text-align:right">
+      <div class="section-label">連続ログイン</div>
+      <strong id="streak">0 日</strong>
+    </div>
+  </div>
+
+  <div class="streak" id="login-message">
+    今日も素敵な1日にしよう ♡
+  </div>
+
+  <h2 style="margin-top:18px">📅 LOGIN CALENDAR</h2>
+  <div id="calendar" class="calendar"></div>
+</section>
+
+<!-- 偉人の名言 -->
+<section class="card quote-card">
+  <h2>🌷 TODAY'S WORD</h2>
+  <div class="quote-mark">“</div>
+
+  <p id="quote-text" class="quote-text"></p>
+  <p id="quote-author" class="quote-author"></p>
+
+  <p class="subtitle">今日も自分のペースで頑張ろう ♡</p>
+</section>
+
+<!-- 恋みくじ -->
+<section class="card">
+  <h2>💗 今日の恋みくじ</h2>
+
+  <p style="font-size:12px;text-align:center">
+    今日のあなたの恋愛運は？
+  </p>
+
+  <div class="fortune">
+    <div style="font-size:34px">♡</div>
+
+    <div id="fortune-result" class="fortune-result">
+      ？？？
+    </div>
+
+    <p id="fortune-message" class="fortune-message">
+      今日の恋愛運を占ってみよう！
+    </p>
+
+    <button id="fortune-button" class="primary-button">
+      恋みくじを引く ♡
+    </button>
+
+    <p id="fortune-status" class="subtitle"></p>
+  </div>
+</section>
+
+<!-- 達成率 -->
+<section class="card">
+  <h2>🌸 TODAY'S PROGRESS</h2>
+
+  <div class="stats">
+    <div class="stat">
+      <strong id="total-count">0</strong>
+      <span>全部</span>
+    </div>
+
+    <div class="stat">
+      <strong id="done-count">0</strong>
+      <span>完了</span>
+    </div>
+
+    <div class="stat">
+      <strong id="remaining-count">0</strong>
+      <span>残り</span>
+    </div>
+  </div>
+
+  <div class="progress-track">
+    <div id="progress-bar" class="progress-bar"></div>
+  </div>
+
+  <p id="progress-text" style="text-align:center;font-size:12px">
+    達成率 0%
+  </p>
+</section>
+
+<!-- ToDo追加 -->
+<section class="card">
+  <h2>📝 やることを追加</h2>
+
+  <form id="todo-form">
+
+    <div class="form-row">
+      <input
+        type="text"
+        id="todo-input"
+        placeholder="やることを入力 ♡"
+        aria-label="やることを入力"
+        maxlength="100"
+        required
+      >
+
+      <button class="primary-button" type="submit">
+        ＋ 追加
+      </button>
+    </div>
+
+    <div class="form-options">
+      <select id="priority" aria-label="優先度">
+        <option value="medium">普通の優先度</option>
+        <option value="high">高い優先度</option>
+        <option value="low">低い優先度</option>
+      </select>
+
+      <input
+        type="date"
+        id="deadline"
+        aria-label="期限"
+      >
+    </div>
+
+  </form>
+</section>
+
+<!-- ToDo一覧 -->
+<section class="card">
+  <h2>♡ MY TO DO LIST</h2>
+
+  <input
+    type="search"
+    id="search"
+    placeholder="やることを検索..."
+    aria-label="ToDoを検索"
+    style="width:100%;margin-bottom:12px"
+  >
+
+  <div class="filter-row">
+    <button class="active" data-filter="all">すべて</button>
+    <button data-filter="active">未完了</button>
+    <button data-filter="completed">完了</button>
+  </div>
+
+  <ul id="todo-list"></ul>
+
+  <p id="empty-message" class="empty">
+    まだやることがありません。<br>
+    上の欄から追加してみよう ♡
+  </p>
+
+  <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:15px">
+    <span id="count-label" style="font-size:12px;color:#9c8290"></span>
+
+    <button class="small-button" id="clear-completed">
+      完了したものを削除
+    </button>
+  </div>
+</section>
+
+<p id="storage-notice" class="notice" role="status"></p>
+
+<p class="footer">
+  ♡ Made with love ♡<br>
+  Pink Diary - My Lovely Days
+</p>
+
+</main>
+
+<!-- =================================
+     3. 動き（JavaScript）
+================================= -->
+
+<script>
+
+// ----------------------------------
+// 基本設定
+// ----------------------------------
+
+const STORAGE_KEY = "pink-diary-data";
+
+const today = getDateKey(new Date());
+
+let todos = [];
+let points = 0;
+let streak = 0;
+let lastLogin = "";
+let loginHistory = [];
+let lastFortuneDate = "";
+let fortuneData = null;
+let currentFilter = "all";
+
+// 日付を YYYY-MM-DD にする
+function getDateKey(date) {
+  const y = date.getFullYear();
+  const m = String(date.getMonth() + 1).padStart(2, "0");
+  const d = String(date.getDate()).padStart(2, "0");
+
+  return y + "-" + m + "-" + d;
+}
+
+// 日付の差を計算する
+function dayDifference(date1, date2) {
+  const a = new Date(date1 + "T00:00:00");
+  const b = new Date(date2 + "T00:00:00");
+
+  return Math.round((b - a) / 86400000);
+}
+
+// ----------------------------------
+// 保存と読み込み
+// ----------------------------------
+
+function saveData() {
+  try {
+    const data = {
+      todos,
+      points,
+      streak,
+      lastLogin,
+      loginHistory,
+      lastFortuneDate,
+      fortuneData
+    };
+
+    localStorage.setItem(
+      STORAGE_KEY,
+      JSON.stringify(data)
+    );
+
+  } catch (error) {
+    showStorageError();
+  }
+}
+
+function showStorageError() {
+  document.getElementById("storage-notice").textContent =
+    "保存できませんでした。ブラウザの設定を確認してください。";
+}
+
+function loadData() {
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+
+    if (!saved) return;
+
+    const data = JSON.parse(saved);
+
+    if (!data || typeof data !== "object") return;
+
+    if (Array.isArray(data.todos)) {
+      todos = data.todos.filter(function(todo) {
+        return (
+          todo &&
+          Number.isSafeInteger(todo.id) &&
+          typeof todo.text === "string" &&
+          typeof todo.completed === "boolean" &&
+          ["high", "medium", "low"].includes(todo.priority) &&
+          typeof todo.deadline === "string"
+        );
+      });
+    }
+
+    points = Number.isSafeInteger(data.points) && data.points >= 0
+      ? data.points : 0;
+
+    streak = Number.isSafeInteger(data.streak) && data.streak >= 0
+      ? data.streak : 0;
+
+    lastLogin = typeof data.lastLogin === "string"
+      ? data.lastLogin : "";
+
+    loginHistory = Array.isArray(data.loginHistory)
+      ? data.loginHistory.filter(function(date) {
+          return typeof date === "string" &&
+            /^\d{4}-\d{2}-\d{2}$/.test(date);
+        })
+      : [];
+
+    lastFortuneDate = typeof data.lastFortuneDate === "string"
+      ? data.lastFortuneDate : "";
+
+    fortuneData = data.fortuneData &&
+      typeof data.fortuneData.name === "string" &&
+      typeof data.fortuneData.message === "string"
+      ? data.fortuneData : null;
+
+  } catch (error) {
+    todos = [];
+    points = 0;
+    streak = 0;
+    loginHistory = [];
+    showStorageError();
+  }
+}
+
+// ----------------------------------
+// ログインボーナス
+// ----------------------------------
+
+function loginBonus() {
+
+  // 今日すでにログインしていれば終了
+  if (lastLogin === today) return;
+
+  // 前日もログインしていたら連続日数を増やす
+  if (
+    lastLogin &&
+    dayDifference(lastLogin, today) === 1
+  ) {
+    streak++;
+  } else {
+    streak = 1;
+  }
+
+  // 通常ログインで10ポイント
+  points += 10;
+
+  let message = "ログインボーナス +10 pt ♡";
+
+  // 連続ログインボーナス
+  if (streak === 3) {
+    points += 20;
+    message += " ＋ 3日連続ボーナス +20 pt！";
+
+  } else if (streak === 7) {
+    points += 50;
+    message += " ＋ 7日連続ボーナス +50 pt！";
+
+  } else if (streak === 14) {
+    points += 100;
+    message += " ＋ 14日連続ボーナス +100 pt！";
+
+  } else if (streak === 30) {
+    points += 300;
+    message += " ＋ 30日連続ボーナス +300 pt！";
+  }
+
+  lastLogin = today;
+
+  if (!loginHistory.includes(today)) {
+    loginHistory.push(today);
+  }
+
+  document.getElementById("login-message").textContent =
+    message;
+
+  saveData();
+}
+
+// ----------------------------------
+// ログインカレンダー
+// ----------------------------------
+
+function renderCalendar() {
+
+  const calendar = document.getElementById("calendar");
+
+  calendar.innerHTML = "";
+
+  const days = ["日", "月", "火", "水", "木", "金", "土"];
+
+  days.forEach(function(day) {
+    const div = document.createElement("div");
+    div.className = "calendar-day";
+    div.textContent = day;
+    calendar.appendChild(div);
+  });
+
+  const year = new Date().getFullYear();
+  const month = new Date().getMonth();
+
+  const firstDay = new Date(year, month, 1).getDay();
+  const lastDate = new Date(year, month + 1, 0).getDate();
+
+  for (let i = 0; i < firstDay; i++) {
+    const blank = document.createElement("div");
+    calendar.appendChild(blank);
+  }
+
+  for (let d = 1; d <= lastDate; d++) {
+
+    const date = getDateKey(new Date(year, month, d));
+
+    const div = document.createElement("div");
+    div.className = "calendar-day";
+    div.textContent = d;
+
+    if (loginHistory.includes(date)) {
+      div.classList.add("done");
+      div.title = "ログイン済み";
+    }
+
+    if (date === today) {
+      div.classList.add("today");
+    }
+
+    calendar.appendChild(div);
+  }
+}
+
+// ----------------------------------
+// ポイント表示
+// ----------------------------------
+
+function renderPoints() {
+  document.getElementById("points").textContent = points;
+  document.getElementById("streak").textContent = streak + " 日";
+
+  renderCalendar();
+}
+
+// ----------------------------------
+// 今日の名言
+// ----------------------------------
+
+// 古典的な格言を中心にした日替わりメッセージ
+const quotes = [
+  {
+    text: "千里の道も一歩から。",
+    author: "老子"
+  },
+  {
+    text: "我思う、ゆえに我あり。",
+    author: "ルネ・デカルト"
+  },
+  {
+    text: "知は力なり。",
+    author: "フランシス・ベーコン"
+  },
+  {
+    text: "学問に王道なし。",
+    author: "ユークリッドに伝わる言葉"
+  },
+  {
+    text: "自然は急がない。それでもすべてを成し遂げる。",
+    author: "老子に帰される言葉"
+  },
+  {
+    text: "天才とは、忍耐強く努力を続けること。",
+    author: "ビュフォンの考えに基づく言葉"
+  },
+  {
+    text: "幸福は自分の心の持ち方にもある。",
+    author: "アリストテレスの思想をもとにした言葉"
+  },
+  {
+    text: "小さな一歩を大切に。",
+    author: "今日のオリジナルメッセージ"
+  },
+  {
+    text: "昨日より少し前へ進もう。",
+    author: "今日のオリジナルメッセージ"
+  },
+  {
+    text: "自分らしく進むことが大切。",
+    author: "今日のオリジナルメッセージ"
+  }
+];
+
+// 日付から毎日の名言を決める
+function renderQuote() {
+
+  const start = new Date("2026-01-01T00:00:00");
+  const current = new Date(today + "T00:00:00");
+
+  const days = Math.floor(
+    (current - start) / 86400000
+  );
+
+  const index = ((days % quotes.length) + quotes.length)
+    % quotes.length;
+
+  document.getElementById("quote-text").textContent =
+    quotes[index].text;
+
+  document.getElementById("quote-author").textContent =
+    "— " + quotes[index].author;
+}
+
+// ----------------------------------
+// 恋みくじ
+// ----------------------------------
+
+const fortunes = [
+  {
+    name: "大吉 ♡",
+    message: "恋愛運は絶好調！自然体の笑顔が幸運を呼びそう。"
+  },
+  {
+    name: "中吉 ♡",
+    message: "小さな会話が素敵なきっかけになるかも！"
+  },
+  {
+    name: "小吉 ♡",
+    message: "焦らず自分のペースで。今日は自分磨きの日。"
+  },
+  {
+    name: "吉 ♡",
+    message: "いつもの優しさが誰かの心に届くかも。"
+  },
+  {
+    name: "末吉 ♡",
+    message: "ゆっくり進むことが大切。自分を大切にしてね。"
+  },
+  {
+    name: "恋愛運UP ♡",
+    message: "新しいことに挑戦すると気分も明るくなりそう！"
+  }
+];
+
+function renderFortune() {
+
+  const result = document.getElementById("fortune-result");
+  const message = document.getElementById("fortune-message");
+  const button = document.getElementById("fortune-button");
+  const status = document.getElementById("fortune-status");
+
+  if (lastFortuneDate === today && fortuneData) {
+
+    result.textContent = fortuneData.name;
+    message.textContent = fortuneData.message;
+
+    button.textContent = "今日のおみくじは引いたよ ♡";
+    button.disabled = true;
+
+    status.textContent = "明日また引いてね！";
+
+  } else {
+
+    result.textContent = "？？？";
+    message.textContent = "今日の恋愛運を占ってみよう！";
+
+    button.textContent = "恋みくじを引く ♡";
+    button.disabled = false;
+
+    status.textContent = "1日1回のお楽しみ！";
+  }
+}
+
+document.getElementById("fortune-button")
+  .addEventListener("click", function() {
+
+    if (lastFortuneDate === today) return;
+
+    const index = Math.floor(
+      Math.random() * fortunes.length
+    );
+
+    fortuneData = fortunes[index];
+    lastFortuneDate = today;
+
+    // おみくじで5ポイント
+    points += 5;
+
+    saveData();
+    renderFortune();
+    renderPoints();
+
+    document.getElementById("login-message").textContent =
+      "恋みくじボーナス +5 pt ♡";
+  });
+
+// ----------------------------------
+// 期限まであと何日？
+// ----------------------------------
+
+function getDeadlineInfo(deadline, completed) {
+
+  if (!deadline) {
+    return {
+      text: "期限なし",
+      className: ""
+    };
+  }
+
+  if (completed) {
+    return {
+      text: "✓ 完了済み",
+      className: "done"
+    };
+  }
+
+  const difference = dayDifference(today, deadline);
+
+  if (difference < 0) {
+    return {
+      text: "⚠ 期限超過 " + Math.abs(difference) + " 日",
+      className: "overdue"
+    };
+  }
+
+  if (difference === 0) {
+    return {
+      text: "♡ 今日まで！",
+      className: "soon"
+    };
+  }
+
+  if (difference === 1) {
+    return {
+      text: "あと1日！",
+      className: "soon"
+    };
+  }
+
+  if (difference <= 3) {
+    return {
+      text: "あと" + difference + "日！",
+      className: "soon"
+    };
+  }
+
+  return {
+    text: "あと" + difference + "日",
+    className: ""
+  };
+}
+
+// ----------------------------------
+// ToDo追加
+// ----------------------------------
+
+const form = document.getElementById("todo-form");
+const input = document.getElementById("todo-input");
+
+form.addEventListener("submit", function(event) {
+
+  event.preventDefault();
+
+  const text = input.value.trim();
+
+  if (!text) {
+    input.focus();
+    return;
+  }
+
+  const newTodo = {
+    id: Date.now() + Math.floor(Math.random() * 100000),
+    text: text,
+    completed: false,
+    priority: document.getElementById("priority").value,
+    deadline: document.getElementById("deadline").value
+  };
+
+  todos.push(newTodo);
+
+  saveData();
+  renderAll();
+
+  input.value = "";
+  document.getElementById("deadline").value = "";
+  input.focus();
+});
+
+// ----------------------------------
+// ToDo一覧表示
+// ----------------------------------
+
+function renderTodos() {
+
+  const list = document.getElementById("todo-list");
+  const empty = document.getElementById("empty-message");
+
+  list.innerHTML = "";
+
+  const searchText = document.getElementById("search")
+    .value.trim().toLowerCase();
+
+  let filtered = todos.filter(function(todo) {
+
+    const matchesSearch = todo.text
+      .toLowerCase()
+      .includes(searchText);
+
+    const matchesFilter =
+      currentFilter === "all" ||
+      (currentFilter === "active" && !todo.completed) ||
+      (currentFilter === "completed" && todo.completed);
+
+    return matchesSearch && matchesFilter;
+  });
+
+  // 優先度の高い順、期限の早い順
+  filtered.sort(function(a, b) {
+
+    const order = {
+      high: 0,
+      medium: 1,
+      low: 2
+    };
+
+    if (a.completed !== b.completed) {
+      return Number(a.completed) - Number(b.completed);
+    }
+
+    if (order[a.priority] !== order[b.priority]) {
+      return order[a.priority] - order[b.priority];
+    }
+
+    return (a.deadline || "9999-99-99")
+      .localeCompare(b.deadline || "9999-99-99");
+  });
+
+  empty.hidden = filtered.length !== 0;
+
+  if (todos.length > 0 && filtered.length === 0) {
+    empty.textContent = "該当するToDoがありません。";
+  } else {
+    empty.textContent =
+      "まだやることがありません。上の欄から追加してみよう ♡";
+  }
+
+  filtered.forEach(function(todo) {
+
+    const li = document.createElement("li");
+    li.className = "todo-item";
+
+    // チェックボックス
+    const checkbox = document.createElement("input");
+    checkbox.type = "checkbox";
+    checkbox.className = "todo-checkbox";
+    checkbox.checked = todo.completed;
+
+    checkbox.setAttribute(
+      "aria-label",
+      todo.text + "を完了にする"
+    );
+
+    checkbox.addEventListener("change", function() {
+
+      const wasCompleted = todo.completed;
+      todo.completed = checkbox.checked;
+
+      if (!wasCompleted && todo.completed) {
+        points += 2;
+
+        document.getElementById("login-message").textContent =
+          "ToDo達成ボーナス +2 pt ♡";
+      }
+
+      saveData();
+      renderAll();
+    });
+
+    // ToDoの内容
+    const content = document.createElement("div");
+    content.className = "todo-content";
+
+    const name = document.createElement("div");
+    name.className = "todo-name";
+    name.textContent = todo.text;
+
+    if (todo.completed) {
+      name.classList.add("completed");
+    }
+
+    // 優先度表示
+    const info = document.createElement("div");
+    info.className = "todo-info";
+
+    const priorityNames = {
+      high: "高",
+      medium: "普通",
+      low: "低"
+    };
+
+    const priorityClasses = {
+      high: "priority-high",
+      medium: "priority-medium",
+      low: "priority-low"
+    };
+
+    const priority = document.createElement("span");
+
+    priority.className =
+      priorityClasses[todo.priority] || "priority-medium";
+
+    priority.textContent =
+      "優先度：" + (priorityNames[todo.priority] || "普通");
+
+    info.appendChild(priority);
+
+    // 期限と残り日数を表示
+    const deadlineInfo = getDeadlineInfo(
+      todo.deadline,
+      todo.completed
+    );
+
+    const deadline = document.createElement("div");
+    deadline.className = "deadline " + deadlineInfo.className;
+    deadline.textContent = deadlineInfo.text;
+
+    content.appendChild(name);
+    content.appendChild(info);
+    content.appendChild(deadline);
+
+    // 編集・削除ボタン
+    const actions = document.createElement("div");
+    actions.className = "todo-actions";
+
+    const editButton = document.createElement("button");
+    editButton.className = "small-button";
+    editButton.textContent = "編集";
+    editButton.setAttribute(
+      "aria-label",
+      todo.text + "を編集"
+    );
+
+    editButton.addEventListener("click", function() {
+
+      const newText = prompt(
+        "新しい内容を入力してください",
+        todo.text
+      );
+
+      if (newText === null) return;
+
+      if (!newText.trim()) {
+        alert("空欄にはできません。");
+        return;
+      }
+
+      todo.text = newText.trim();
+
+      saveData();
+      renderAll();
+    });
+
+    const deleteButton = document.createElement("button");
+    deleteButton.className = "small-button delete-button";
+    deleteButton.textContent = "削除";
+    deleteButton.setAttribute(
+      "aria-label",
+      todo.text + "を削除"
+    );
+
+    deleteButton.addEventListener("click", function() {
+
+      if (!confirm("このToDoを削除しますか？")) {
+        return;
+      }
+
+      todos = todos.filter(function(item) {
+        return item.id !== todo.id;
+      });
+
+      saveData();
+      renderAll();
+    });
+
+    actions.appendChild(editButton);
+    actions.appendChild(deleteButton);
+
+    li.appendChild(checkbox);
+    li.appendChild(content);
+    li.appendChild(actions);
+
+    list.appendChild(li);
+  });
+
+  // 件数
+  const total = todos.length;
+
+  const done = todos.filter(function(todo) {
+    return todo.completed;
+  }).length;
+
+  const remaining = total - done;
+
+  document.getElementById("total-count").textContent = total;
+  document.getElementById("done-count").textContent = done;
+  document.getElementById("remaining-count").textContent = remaining;
+
+  const percentage = total === 0
+    ? 0
+    : Math.round(done / total * 100);
+
+  document.getElementById("progress-bar").style.width =
+    percentage + "%";
+
+  document.getElementById("progress-text").textContent =
+    "達成率 " + percentage + "%";
+
+  document.getElementById("count-label").textContent =
+    "残り " + remaining + " 件（全部で " + total + " 件）";
+
+  document.getElementById("clear-completed").hidden =
+    done === 0;
+}
+
+// ----------------------------------
+// 検索
+// ----------------------------------
+
+document.getElementById("search")
+  .addEventListener("input", renderTodos);
+
+// ----------------------------------
+// 絞り込み
+// ----------------------------------
+
+document.querySelectorAll("[data-filter]")
+  .forEach(function(button) {
+
+    button.addEventListener("click", function() {
+
+      currentFilter = button.dataset.filter;
+
+      document.querySelectorAll("[data-filter]")
+        .forEach(function(item) {
+          item.classList.remove("active");
+        });
+
+      button.classList.add("active");
+
+      renderTodos();
+    });
+  });
+
+// ----------------------------------
+// 完了したToDoをまとめて削除
+// ----------------------------------
+
+document.getElementById("clear-completed")
+  .addEventListener("click", function() {
+
+    if (!confirm("完了したToDoをすべて削除しますか？")) {
+      return;
+    }
+
+    todos = todos.filter(function(todo) {
+      return !todo.completed;
+    });
+
+    saveData();
+    renderAll();
+  });
+
+// ----------------------------------
+// 画面全体の更新
+// ----------------------------------
+
+function renderAll() {
+  renderTodos();
+  renderPoints();
+}
+
+// ----------------------------------
+// 最初の画面を表示
+// ----------------------------------
+
+document.getElementById("today").textContent =
+  new Date().toLocaleDateString("ja-JP", {
+    year: "numeric",
+    month: "long",
+    day: "numeric",
+    weekday: "long"
+  });
+
+// 保存データを読み込む
+loadData();
+
+// ログインボーナス
+loginBonus();
+
+// 名言を表示
+renderQuote();
+
+// 恋みくじを表示
+renderFortune();
+
+// ToDoとポイントを表示
+renderAll();
+
+// 入力欄にカーソルを合わせる
+input.focus();
+
+</script>
+
+</body>
+</html>
